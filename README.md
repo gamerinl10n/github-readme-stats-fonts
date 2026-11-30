@@ -1,8 +1,23 @@
 # github-readme-stats-fonts
 
-[한국어](README.ko.md) · [Open the editor](https://github-readme-stats-fonts.vercel.app/)
+[한국어](README.ko.md)
 
 Readme Card Fonts customizes fonts on existing GitHub Readme Stats cards. Paste a card URL or Markdown into the editor, pick a font, and copy the new Markdown. The endpoint preserves the source card's theme and produces 420-pixel-wide PNGs with a compact minimum height.
+
+## How to use
+
+1. Copy the [workflow template](examples/readme-cards.yml) into `.github/workflows/readme-cards.yml` on your profile repository's default branch. The workflow uses the repository owner's GitHub username.
+2. To change the design, edit `CARD_FONT`, `CARD_THEME`, and `CARD_PALETTE` near the top of the YAML. Themes are `classic`, `blocks`, and `voxel`. Palettes are `mint`, `forest`, `cream`, `lavender`, and `blue`.
+3. Wait for **Generate README cards** in the repository's **Actions** tab to finish. You can also run it from that tab. Then paste this into your profile README.
+
+```html
+<p align="center">
+  <img width="47%" alt="GitHub stats" src=".github/readme-cards/stats.png">
+  <img width="47%" alt="Most used languages" src=".github/readme-cards/languages.png">
+</p>
+```
+
+The workflow refreshes the PNGs daily. GitHub serves the checked-in images directly. Only workflow runs contact GitHub Readme Stats for source data. The workflow needs permission to commit the images and uses GitHub's built-in token.
 
 ## Run locally
 
@@ -14,7 +29,7 @@ bash scripts/install-public-fonts.sh
 npm start
 ```
 
-Open `http://localhost:3000`. Set `PORT` to choose another port. For README use, host the Node service at a public HTTPS address and open the editor there before copying Markdown.
+Open `http://localhost:3000`. Set `PORT` to choose another port. Use the workflow above to publish cards on GitHub.
 
 ## Card API
 

@@ -1,0 +1,69 @@
+name: Generate README cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 3 * * *'
+  push:
+    paths:
+      - '.github/workflows/readme-cards.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-card-generation
+  cancel-in-progress: false
+
+env:
+  CARD_FONT: maple
+  CARD_THEME: blocks
+  CARD_PALETTE: mint
+
+jobs:
+  generate:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: gamerinl10n/github-readme-stats-fonts
+          ref: 7630a08d050a181b73c6bc66cd63ab9dc40f0790
+          path: .card-renderer
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Generate images
+        working-directory: .card-renderer
+        run: |
+          npm ci
+          bash scripts/install-public-fonts.sh
+          node --input-type=module <<'JS'
+          import { mkdir, writeFile } from 'node:fs/promises';
+          import { fetchCardSvg, parseCardRequest, renderCard } from './card.js';
+
+          const user = process.env.GITHUB_REPOSITORY_OWNER;
+          const cards = [
+            ['stats', '/api', 'show_icons=true&hide_rank=true&line_height=20'],
+            ['languages', '/api/top-langs/', 'layout=compact&langs_count=6'],
+          ];
+          const output = await Promise.all(cards.map(async ([name, path, options]) => {
+            const src = 'https://github-readme-stats.vercel.app' + path + '?username=' + encodeURIComponent(user) + '&' + options;
+            const query = new URLSearchParams({
+              src, font: process.env.CARD_FONT, theme: process.env.CARD_THEME, palette: process.env.CARD_PALETTE,
+            });
+            const { url, font, theme, kind, palette } = parseCardRequest('/api/card?' + query);
+            return [name, renderCard(await fetchCardSvg(url), font, theme, kind, palette)];
+          }));
+          await mkdir('../.github/readme-cards', { recursive: true });
+          await Promise.all(output.map(([name, png]) => writeFile('../.github/readme-cards/' + name + '.png', png)));
+          JS
+      - name: Commit changed images
+        run: |
+          git add -- .github/readme-cards/stats.png .github/readme-cards/languages.png
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update README cards"
+          git push origin "HEAD:$GITHUB_REF"
