@@ -25,15 +25,12 @@ const copyStatus = document.querySelector('#copy-status');
 
 const translations = {
   "Source on GitHub ↗": "GitHub에서 소스 보기 ↗",
-  "Make your GitHub cards.": "내 GitHub 카드 만들기",
-  "Enter your GitHub username, choose a font, and copy the code into your profile README.": "GitHub 사용자 이름을 입력하고 글꼴을 고른 뒤, 코드를 복사해 프로필 README에 붙여 넣으세요.",
+  "GitHub cards": "GitHub 카드",
   "Card settings": "카드 설정",
   "GitHub username": "GitHub 사용자 이름",
   "Import existing cards": "기존 카드 가져오기",
   "Card URL or Markdown": "카드 URL 또는 Markdown",
-  "Paste up to two Stats or Top Languages image URLs. They can be on separate lines or inside Markdown.": "Stats 또는 Top Languages 이미지 주소를 최대 두 개 붙여 넣으세요. 줄마다 입력하거나 Markdown 코드를 그대로 붙여 넣을 수 있어요.",
   "Font": "글꼴",
-  "Preview the selected font on both cards.": "선택한 글꼴을 두 카드에서 미리 볼 수 있어요.",
   "Korean and game-inspired": "한글 및 게임풍 글꼴",
   "Everyday": "기본 글꼴",
   "Gmarket Sans": "G마켓 산스",
