@@ -96,10 +96,11 @@ export function renderCard(svg, font) {
     .replace(/font-family\s*:[^;}]+/gi, `font-family: '${family}'`)
     .replace(/(\bfont\s*:\s*[^;}]*?\d+(?:\.\d+)?px(?:\/[^\s;]+)?\s+)[^;}]+/gi, `$1'${family}'`);
   if (font === 'cookierun') {
-    restyled = restyled.replace(
-      /(\bfont(?:-size)?\s*:\s*(?:\d{3}\s+)?)(\d+(?:\.\d+)?)(px\b)/gi,
-      (_, prefix, size, unit) => `${prefix}${Math.round(Number(size) * 1.12 * 10) / 10}${unit}`,
-    );
+    restyled = restyled
+      .replace(/(\bfont-size\s*:\s*)(\d+(?:\.\d+)?)(px\b)/gi,
+        (_, prefix, size, unit) => `${prefix}${Math.round(Number(size) * 1.15)}${unit}`)
+      .replace(/(\bfont\s*:\s*(?:\d{3}\s+)?)(\d+(?:\.\d+)?)px([^;}]+)/gi,
+        (_, prefix, size, suffix) => `${prefix}${size}px${suffix}; font-size: ${Math.round(Number(size) * 1.15)}px`);
   }
   const natural = new Resvg(restyled, {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
