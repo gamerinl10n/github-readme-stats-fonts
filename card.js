@@ -1,9 +1,14 @@
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import { PNG } from 'pngjs';
 
 const require = createRequire(import.meta.url);
 const fonts = new Map([
+  ['cookierun', { family: 'CookieRun', files: () => [
+    fileURLToPath(new URL('./.card-fonts/CookieRun-Regular.ttf', import.meta.url)),
+    fileURLToPath(new URL('./.card-fonts/CookieRun-Bold.ttf', import.meta.url)),
+  ] }],
   ['inter', { family: 'Inter', files: () => [
     require.resolve('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
     require.resolve('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
@@ -25,7 +30,8 @@ const upstreamHost = 'https://github-readme-stats.vercel.app';
 const paths = new Map([['/api', '/api'], ['/api/top-langs', '/api/top-langs/']]);
 const maxSourceBytes = 128 * 1024;
 const width = 420;
-const height = 240;
+const maxHeight = 240;
+const compactHeight = 170;
 
 export function parseCardRequest(requestUrl) {
   const params = new URL(requestUrl, 'http://localhost').searchParams;
@@ -41,6 +47,10 @@ export function parseCardRequest(requestUrl) {
   }
   if (!/^[a-z0-9](?:[a-z0-9-]{0,38})$/i.test(url.searchParams.get('username') ?? '')) {
     throw new Error('The card URL needs a GitHub username.');
+  }
+
+  if (font === 'cookierun' && url.searchParams.get('username').toLowerCase() !== 'gamerinl10n') {
+    throw new Error('CookieRun is available on the gamerinl10n profile.');
   }
 
   url.pathname = path;
@@ -89,7 +99,7 @@ export function renderCard(svg, font) {
   const natural = new Resvg(restyled, {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
   });
-  const ratio = Math.min(1, width / natural.width, height / natural.height);
+  const ratio = Math.min(1, width / natural.width, maxHeight / natural.height);
   const rendered = ratio === 1 ? natural.render() : new Resvg(restyled, {
     fitTo: { mode: 'zoom', value: ratio },
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
@@ -97,9 +107,11 @@ export function renderCard(svg, font) {
   const card = PNG.sync.read(rendered.asPng());
 
   // Extend the card's own background below its content to keep both card types aligned.
+  const height = Math.max(compactHeight, card.height);
   const output = new PNG({ width, height });
   const originX = Math.floor((width - card.width) / 2);
-  const bottom = (card.height - 2) * card.width * 4;
+  const backgroundRow = Math.max(0, card.height - 5);
+  const bottom = backgroundRow * card.width * 4;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const sourceX = x - originX;

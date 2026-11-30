@@ -25,11 +25,11 @@ test('bundled fonts render visibly different PNGs at the same dimensions', () =>
   const cards = ['inter', 'nunito', 'mono'].map(font => renderCard(fixture(120), font));
   const decoded = cards.map(card => PNG.sync.read(card));
   for (const card of decoded) {
-    assert.deepEqual([card.width, card.height], [420, 240]);
+    assert.deepEqual([card.width, card.height], [420, 170]);
     assert.deepEqual([...card.data.subarray(-4)], [240, 250, 247, 255]);
   }
   assert.notDeepEqual(decoded[0].data, decoded[1].data);
   assert.notDeepEqual(decoded[0].data, decoded[2].data);
   const taller = PNG.sync.read(renderCard(fixture(195), 'inter'));
-  assert.deepEqual([taller.width, taller.height], [420, 240]);
+  assert.deepEqual([taller.width, taller.height], [420, 195]);
 });

@@ -1,0 +1,3 @@
+{
+  "installCommand": "npm ci && bash scripts/install-profile-fonts.sh"
+}
