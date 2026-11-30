@@ -42,7 +42,9 @@ Edit the settings at the top of the workflow file.
 
 </details>
 
-Card data comes from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats).
+## License
+
+This project's original code is licensed under the [MIT License](LICENSE). Card data comes from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats), which has its [own MIT license](https://github.com/anuraghazra/github-readme-stats/blob/master/LICENSE). Fonts follow their respective terms. The profile-only CookieRun Typeface follows the [Devsisters license](https://www.cookierunfont.com/static/download/License_ko_en.pdf).
 
 ## Public fonts
 

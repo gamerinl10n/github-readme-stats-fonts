@@ -42,4 +42,6 @@
 
 </details>
 
-카드 데이터는 [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats)에서 가져와요. 글꼴 출처와 사용 조건은 [영문 README](README.md#public-fonts)를 참고하세요.
+## 라이선스
+
+이 프로젝트에서 작성한 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 카드 데이터는 별도의 [MIT 라이선스](https://github.com/anuraghazra/github-readme-stats/blob/master/LICENSE)를 적용하는 [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats)에서 가져와요. 글꼴은 [각 배포처의 사용 조건](README.md#public-fonts)을 따르며, 개인 프로필에 사용한 쿠키런 글꼴의 조건은 [데브시스터즈 라이선스](https://www.cookierunfont.com/static/download/License_ko_en.pdf)에서 확인할 수 있어요.
