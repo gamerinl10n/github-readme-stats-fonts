@@ -18,8 +18,8 @@ Customize your GitHub stats and language cards with 9 fonts, 3 styles, and 5 pal
 
 ## How to use
 
-1. Add the [workflow template](examples/readme-cards.yml) to your profile repository as `.github/workflows/readme-cards.yml`.
-2. Wait for **Generate README cards** to finish in the **Actions** tab.
+1. Add the [workflow template](examples/readme-cards.yml) to your profile repository’s default branch as `.github/workflows/readme-cards.yml`.
+2. In **Actions**, wait for **Generate README cards** to finish. If it hasn’t started, select **Run workflow**.
 3. Paste this into your profile README.
 
 ```html

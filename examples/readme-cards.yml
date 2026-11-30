@@ -40,7 +40,10 @@ jobs:
         working-directory: .card-renderer
         run: |
           npm ci
-          bash scripts/install-public-fonts.sh
+          case "$CARD_FONT" in
+            inter|nunito|mono) ;;
+            *) bash scripts/install-public-fonts.sh ;;
+          esac
           node --input-type=module <<'JS'
           import { mkdir, writeFile } from 'node:fs/promises';
           import { fetchCardSvg, parseCardRequest, renderCard } from './card.js';
@@ -65,5 +68,10 @@ jobs:
         run: |
           git add -- .github/readme-cards/stats.png .github/readme-cards/languages.png
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update README cards"
-          git push origin "HEAD:$GITHUB_REF"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update README cards"
+          if ! git push origin "HEAD:$GITHUB_REF"; then
+            git pull --rebase origin "$GITHUB_REF"
+            git push origin "HEAD:$GITHUB_REF"
+          fi

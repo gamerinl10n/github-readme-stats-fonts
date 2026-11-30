@@ -18,8 +18,8 @@
 
 ## 사용 방법
 
-1. [워크플로 템플릿](examples/readme-cards.yml)을 내 프로필 저장소에 `.github/workflows/readme-cards.yml`로 추가하세요.
-2. **Actions** 탭에서 **Generate README cards** 실행이 끝날 때까지 기다리세요.
+1. [워크플로 템플릿](examples/readme-cards.yml)을 내 프로필 저장소의 기본 브랜치에 `.github/workflows/readme-cards.yml`로 추가하세요.
+2. **Actions** 탭에서 **Generate README cards** 실행이 끝날 때까지 기다리세요. 실행이 시작되지 않으면 **Run workflow**를 누르세요.
 3. 아래 코드를 프로필 README에 붙여 넣으세요.
 
 ```html
