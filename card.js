@@ -127,8 +127,7 @@ export function renderCard(svg, font) {
         });
         return labels.has(label) ? styled.replace(label, labels.get(label)) : styled;
       })
-      .replace(/#[0-9a-f]{6}\b/gi, color => languageColors.get(color.toLowerCase()) ?? color)
-      .replace(/<\/svg>\s*$/, '<g aria-hidden="true" transform="translate(385 23)">   <path d="M0 0 10-5 20 0 10 5Z" fill="#b7d889"/>   <path d="M0 0 10 5V11L0 6Z" fill="#9a795b"/>   <path d="M10 5 20 0V6L10 11Z" fill="#b38e68"/> </g>' + '</svg>');
+      .replace(/#[0-9a-f]{6}\b/gi, color => languageColors.get(color.toLowerCase()) ?? color);
   }
   const natural = new Resvg(restyled, {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
