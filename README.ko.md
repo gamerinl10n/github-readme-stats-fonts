@@ -2,10 +2,17 @@
 
 [English](README.md)
 
-<p align="center">
-  <img width="47%" alt="파스텔 블록으로 표현한 GitHub 통계 카드" src="examples/stats.png">
-  <img width="47%" alt="블록 막대로 표현한 사용 언어 카드" src="examples/languages.png">
-</p>
+### 글꼴 비교
+
+| 메이플스토리 | Silkscreen |
+| --- | --- |
+| ![메이플스토리 글꼴로 만든 민트 블록 통계](examples/blocks-maple-mint.png) | ![Silkscreen 글꼴로 만든 민트 블록 통계](examples/blocks-silkscreen-mint.png) |
+
+### 테마와 색상 비교
+
+| 클래식 · 크림 | 복셀 초원 · 밤의 숲 |
+| --- | --- |
+| ![G마켓 산스 크림 클래식 언어 카드](examples/classic-gmarket-cream.png) | ![G마켓 산스 밤의 숲 복셀 초원 언어 카드](examples/voxel-gmarket-forest.png) |
 
 글꼴 9종, 스타일 3종, 팔레트 5종으로 GitHub 프로필 카드를 꾸밀 수 있어요. GitHub Actions가 두 카드를 매일 갱신해요.
 

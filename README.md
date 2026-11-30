@@ -2,10 +2,17 @@
 
 [한국어](README.ko.md)
 
-<p align="center">
-  <img width="47%" alt="GitHub Stats rendered as three pastel blocks" src="examples/stats.png">
-  <img width="47%" alt="Top Languages rendered as a segmented block bar" src="examples/languages.png">
-</p>
+### Compare fonts
+
+| MapleStory | Silkscreen |
+| --- | --- |
+| ![MapleStory typeface on mint Blocks stats](examples/blocks-maple-mint.png) | ![Silkscreen typeface on mint Blocks stats](examples/blocks-silkscreen-mint.png) |
+
+### Compare themes and palettes
+
+| Classic · Cream | Voxel Meadow · Forest Night |
+| --- | --- |
+| ![Gmarket Sans in Cream Classic languages](examples/classic-gmarket-cream.png) | ![Gmarket Sans in Forest Night Voxel Meadow languages](examples/voxel-gmarket-forest.png) |
 
 Customize your GitHub stats and language cards with 9 fonts, 3 styles, and 5 palettes. GitHub Actions refreshes both cards daily.
 
