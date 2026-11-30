@@ -4,9 +4,21 @@ import { PNG } from 'pngjs';
 
 const require = createRequire(import.meta.url);
 const fonts = new Map([
-  ['inter', ['inter', 'Inter', 'Inter']],
-  ['nunito', ['nunito', 'Nunito', 'Nunito']],
-  ['mono', ['jetbrains-mono', 'JetBrainsMono', 'JetBrains Mono']],
+  ['inter', { family: 'Inter', files: () => [
+    require.resolve('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
+    require.resolve('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
+    require.resolve('@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf'),
+  ] }],
+  ['nunito', { family: 'Nunito', files: () => [
+    require.resolve('@expo-google-fonts/nunito/400Regular/Nunito_400Regular.ttf'),
+    require.resolve('@expo-google-fonts/nunito/600SemiBold/Nunito_600SemiBold.ttf'),
+    require.resolve('@expo-google-fonts/nunito/700Bold/Nunito_700Bold.ttf'),
+  ] }],
+  ['mono', { family: 'JetBrains Mono', files: () => [
+    require.resolve('@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf'),
+    require.resolve('@expo-google-fonts/jetbrains-mono/600SemiBold/JetBrainsMono_600SemiBold.ttf'),
+    require.resolve('@expo-google-fonts/jetbrains-mono/700Bold/JetBrainsMono_700Bold.ttf'),
+  ] }],
 ]);
 
 const upstreamHost = 'https://github-readme-stats.vercel.app';
@@ -68,10 +80,8 @@ export function renderCard(svg, font) {
   if (/Something went wrong|Could not resolve to a User|maximum retry/i.test(svg)) {
     throw new Error('GitHub Readme Stats could not load this account.');
   }
-  const [packageName, fileName, family] = fonts.get(font);
-  const fontFiles = ['400Regular', '600SemiBold', '700Bold'].map(weight =>
-    require.resolve(`@expo-google-fonts/${packageName}/${weight}/${fileName}_${weight}.ttf`),
-  );
+  const { family, files } = fonts.get(font);
+  const fontFiles = files();
   const restyled = svg
     .replace(/font-family\s*:[^;}]+/gi, `font-family: '${family}'`)
     .replace(/(\bfont\s*:\s*[^;}]*?\d+(?:\.\d+)?px(?:\/[^\s;]+)?\s+)[^;}]+/gi, `$1'${family}'`);
