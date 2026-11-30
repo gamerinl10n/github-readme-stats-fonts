@@ -32,12 +32,12 @@ const server = createServer(async (request, response) => {
     } catch (error) {
       return send(response, 400, 'text/plain', error.message);
     }
-    const key = `${card.font} ${card.url.href}`;
+    const key = `${card.theme} ${card.font} ${card.url.href}`;
     let cached = cache.get(key);
     if (!cached || cached.expires <= Date.now()) {
       cached = {
         expires: Date.now() + cacheDuration,
-        image: fetchCardSvg(card.url).then(svg => renderCard(svg, card.font)),
+        image: fetchCardSvg(card.url).then(svg => renderCard(svg, card.font, card.theme, card.kind)),
       };
       if (cache.size >= 128 && !cache.has(key)) cache.delete(cache.keys().next().value);
       cache.set(key, cached);

@@ -69,7 +69,9 @@ function updatePreview() {
     return;
   }
 
-  const font = new FormData(editor).get('font');
+  const settings = new FormData(editor);
+  const font = settings.get('font');
+  const theme = settings.get('theme');
   const markdown = [];
   const results = [];
   preview.setAttribute('aria-busy', 'true');
@@ -78,7 +80,7 @@ function updatePreview() {
 
   for (const { source: original, alt } of cards) {
     const url = new URL('/api/card', window.location.origin);
-    url.search = new URLSearchParams({ font, src: original });
+    url.search = new URLSearchParams({ font, theme, src: original });
     markdown.push(cards.length === 1 ? `![${alt}](${url.href})` :
       `  <img width="47%" alt="${alt}" src="${url.href.replaceAll('&', '&amp;')}">`);
 
@@ -115,7 +117,7 @@ editor.addEventListener('submit', (event) => {
   updatePreview();
 });
 editor.addEventListener('change', (event) => {
-  if (event.target.name === 'font') updatePreview();
+  if (['font', 'theme'].includes(event.target.name)) updatePreview();
 });
 
 function clearOutput() {
