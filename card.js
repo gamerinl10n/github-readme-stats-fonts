@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import { PNG } from 'pngjs';
@@ -6,8 +5,8 @@ import { PNG } from 'pngjs';
 const require = createRequire(import.meta.url);
 const fonts = new Map([
   ['cookierun', { family: 'CookieRun', files: () => [
-    fileURLToPath(new URL('./.card-fonts/CookieRun-Regular.ttf', import.meta.url)),
-    fileURLToPath(new URL('./.card-fonts/CookieRun-Bold.ttf', import.meta.url)),
+    require.resolve('./card-fonts/CookieRun-Regular.ttf'),
+    require.resolve('./card-fonts/CookieRun-Bold.ttf'),
   ] }],
   ['inter', { family: 'Inter', files: () => [
     require.resolve('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
