@@ -72,6 +72,7 @@ function updatePreview() {
   const settings = new FormData(editor);
   const font = settings.get('font');
   const theme = settings.get('theme');
+  const palette = settings.get('palette');
   const markdown = [];
   const results = [];
   preview.setAttribute('aria-busy', 'true');
@@ -80,7 +81,9 @@ function updatePreview() {
 
   for (const { source: original, alt } of cards) {
     const url = new URL('/api/card', window.location.origin);
-    url.search = new URLSearchParams({ font, theme, src: original });
+    const params = new URLSearchParams({ font, theme, src: original });
+    if (palette) params.set('palette', palette);
+    url.search = params;
     markdown.push(cards.length === 1 ? `![${alt}](${url.href})` :
       `  <img width="47%" alt="${alt}" src="${url.href.replaceAll('&', '&amp;')}">`);
 
@@ -117,7 +120,7 @@ editor.addEventListener('submit', (event) => {
   updatePreview();
 });
 editor.addEventListener('change', (event) => {
-  if (['font', 'theme'].includes(event.target.name)) updatePreview();
+  if (['font', 'theme', 'palette'].includes(event.target.name)) updatePreview();
 });
 
 function clearOutput() {
