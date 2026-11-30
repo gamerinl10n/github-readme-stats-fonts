@@ -1,14 +1,21 @@
 const upstreamHost = 'github-readme-stats.vercel.app';
 const statsPath = '/api';
 const languagesPath = '/api/top-langs';
-const exampleColors = '&title_color=0F766E&text_color=234842&bg_color=F0FAF7&border_color=98DDCA';
+const colors = '&title_color=275044&text_color=35594E&icon_color=62917A&bg_color=ECF8F2&border_color=98DDCA';
 
-const example = [
-  `https://${upstreamHost}${statsPath}?username=gamerinl10n&show_icons=true&hide_rank=true${exampleColors}`,
-  `https://${upstreamHost}${languagesPath}/?username=gamerinl10n&layout=compact${exampleColors}`,
-].join('\n');
+function cardsForUsername(username) {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(username)) {
+    throw new Error('Enter a GitHub username such as octocat.');
+  }
+  return [
+    `https://${upstreamHost}${statsPath}?username=${username}&show_icons=true&hide_rank=true&line_height=20${colors}`,
+    `https://${upstreamHost}${languagesPath}/?username=${username}&layout=compact&langs_count=6${colors}`,
+  ].join('\n');
+}
 
 const editor = document.querySelector('#editor');
+const username = document.querySelector('#username');
+const importSettings = document.querySelector('#import-settings');
 const source = document.querySelector('#source');
 const preview = document.querySelector('#preview');
 const feedback = document.querySelector('#preview-status');
@@ -45,6 +52,7 @@ function readSources(value) {
 function updatePreview() {
   const currentGeneration = ++generation;
   source.removeAttribute('aria-invalid');
+  username.removeAttribute('aria-invalid');
   preview.replaceChildren();
   output.value = '';
   copy.disabled = true;
@@ -52,9 +60,9 @@ function updatePreview() {
 
   let cards;
   try {
-    cards = readSources(source.value);
+    cards = readSources(importSettings.open ? source.value : cardsForUsername(username.value.trim()));
   } catch (error) {
-    source.setAttribute('aria-invalid', 'true');
+    (importSettings.open ? source : username).setAttribute('aria-invalid', 'true');
     feedback.textContent = error instanceof TypeError ? 'Check the format of your card URL.' : error.message;
     feedback.dataset.kind = 'error';
     preview.removeAttribute('aria-busy');
@@ -71,7 +79,8 @@ function updatePreview() {
   for (const { source: original, alt } of cards) {
     const url = new URL('/api/card', window.location.origin);
     url.search = new URLSearchParams({ font, src: original });
-    markdown.push(`![${alt}](${url.href})`);
+    markdown.push(cards.length === 1 ? `![${alt}](${url.href})` :
+      `  <img width="47%" alt="${alt}" src="${url.href.replaceAll('&', '&amp;')}">`);
 
     const image = document.createElement('img');
     image.alt = alt;
@@ -83,7 +92,8 @@ function updatePreview() {
     preview.append(image);
   }
 
-  const snippet = markdown.join('\n');
+  const snippet = cards.length === 1 ? markdown[0] :
+    ['<p align="center">', ...markdown, '</p>'].join('\n');
   Promise.all(results).then((loaded) => {
     if (currentGeneration !== generation) return;
 
@@ -108,20 +118,25 @@ editor.addEventListener('change', (event) => {
   if (event.target.name === 'font') updatePreview();
 });
 
-source.addEventListener('input', () => {
+function clearOutput() {
   generation++;
   source.removeAttribute('aria-invalid');
   preview.removeAttribute('aria-busy');
   output.value = '';
   copy.disabled = true;
   copyStatus.textContent = '';
-  feedback.textContent = 'Update the preview to apply the new URL.';
+  feedback.textContent = 'Update the preview to apply your changes.';
   feedback.dataset.kind = '';
-});
+}
+source.addEventListener('input', clearOutput);
+username.addEventListener('input', clearOutput);
+importSettings.addEventListener('toggle', clearOutput);
 
 document.querySelector('#example').addEventListener('click', () => {
-  source.value = example;
-  updatePreview();
+  importSettings.open = false;
+  username.value = 'octocat';
+  source.value = '';
+  requestAnimationFrame(updatePreview);
 });
 
 const appearanceButtons = document.querySelectorAll('[data-appearance]');
@@ -143,5 +158,7 @@ copy.addEventListener('click', async () => {
   }
 });
 
-source.value = example;
+const initialUser = new URLSearchParams(location.search).get('user');
+username.value = initialUser ?? 'gamerinl10n';
+source.value = cardsForUsername('gamerinl10n');
 updatePreview();
