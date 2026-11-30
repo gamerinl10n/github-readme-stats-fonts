@@ -120,5 +120,18 @@ export function renderCard(svg, font) {
       card.data.copy(output.data, (y * width + x) * 4, sample, sample + 4);
     }
   }
+  const radius = 14;
+  for (let y = 0; y < radius; y++) {
+    for (let x = 0; x < radius; x++) {
+      const distance = Math.hypot(radius - x - 0.5, radius - y - 0.5);
+      const coverage = Math.max(0, Math.min(1, radius + 0.5 - distance));
+      for (const row of [y, height - y - 1]) {
+        for (const column of [x, width - x - 1]) {
+          const alpha = (row * width + column) * 4 + 3;
+          output.data[alpha] = Math.round(output.data[alpha] * coverage);
+        }
+      }
+    }
+  }
   return PNG.sync.write(output);
 }
