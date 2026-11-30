@@ -15,22 +15,28 @@
         <span class="brand-mark" aria-hidden="true">Aa</span>
         Readme Card Fonts
       </a>
-      <a class="upstream" href="https://github.com/anuraghazra/github-readme-stats">GitHub Readme Stats ↗</a>
+      <a class="upstream" href="https://github.com/gamerinl10n/github-readme-stats-fonts">Source on GitHub ↗</a>
     </div>
   </header>
 
   <main class="shell">
     <section class="intro" aria-labelledby="title">
-      <h1 id="title">Change your<br> card font.</h1>
-      <p>Paste a GitHub Readme Stats card, pick a font, and copy the new Markdown for your profile.</p>
+      <h1 id="title">Make your GitHub cards.</h1>
+      <p>Enter your GitHub username, choose a font, and copy the code into your profile README.</p>
     </section>
 
     <div class="workspace">
       <form class="panel settings" id="editor">
         <h2>Card settings</h2>
+        <label for="username">GitHub username</label>
+        <input id="username" type="text" spellcheck="false" autocomplete="off" maxlength="39" placeholder="octocat">
+        <details id="import-settings">
+          <summary>Import existing cards</summary>
         <label for="source">Card URL or Markdown</label>
-        <textarea id="source" rows="5" spellcheck="false" required aria-describedby="source-hint"></textarea>
+        <textarea id="source" rows="5" spellcheck="false" aria-describedby="source-hint"></textarea>
         <p class="help" id="source-hint">Paste up to two Stats or Top Languages image URLs. They can be on separate lines or inside Markdown.</p>
+
+        </details>
 
         <fieldset>
           <legend>Font</legend>
@@ -55,7 +61,7 @@
 
         <div class="actions">
           <button class="primary" type="submit">Update preview</button>
-          <button class="text-button" id="example" type="button">Load example</button>
+          <button class="text-button" id="example" type="button">Try an example</button>
         </div>
       </form>
 
@@ -73,7 +79,7 @@
 
         <div class="panel-heading output-heading">
           <label for="markdown">README Markdown</label>
-          <button class="secondary" id="copy" type="button" disabled>Copy Markdown</button>
+          <button class="secondary" id="copy" type="button" disabled>Copy README code</button>
         </div>
         <textarea id="markdown" rows="4" spellcheck="false" readonly></textarea>
         <p class="feedback" id="copy-status" role="status"></p>
