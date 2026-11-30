@@ -105,10 +105,11 @@ export function renderCard(svg, font) {
     ]);
     const languageColors = new Map([
       ['#3572a5', '#79a8c0'],
-      ['#f1e05a', '#d2b778'],
-      ['#563d7c', '#ae9bc7'],
+      ['#f1e05a', '#bc9d58'],
+      ['#563d7c', '#937ba9'],
+      ['#663399', '#937ba9'],
       ['#e34c26', '#ce9486'],
-      ['#89e051', '#8ebba3'],
+      ['#89e051', '#72a06a'],
     ]);
     restyled = restyled
       .replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, text => {
@@ -126,12 +127,14 @@ export function renderCard(svg, font) {
         });
         return labels.has(label) ? styled.replace(label, labels.get(label)) : styled;
       })
-      .replace(/#[0-9a-f]{6}\b/gi, color => languageColors.get(color.toLowerCase()) ?? color);
+      .replace(/#[0-9a-f]{6}\b/gi, color => languageColors.get(color.toLowerCase()) ?? color)
+      .replace(/<\/svg>\s*$/, '<g aria-hidden="true" transform="translate(385 23)">   <path d="M0 0 10-5 20 0 10 5Z" fill="#b7d889"/>   <path d="M0 0 10 5V11L0 6Z" fill="#9a795b"/>   <path d="M10 5 20 0V6L10 11Z" fill="#b38e68"/> </g>' + '</svg>');
   }
   const natural = new Resvg(restyled, {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
   });
-  const ratio = Math.min(1, width / natural.width, maxHeight / natural.height);
+  const scale = font === 'cookierun' ? 2 : 1;
+  const ratio = scale * Math.min(1, width / natural.width, maxHeight / natural.height);
   const rendered = ratio === 1 ? natural.render() : new Resvg(restyled, {
     fitTo: { mode: 'zoom', value: ratio },
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
@@ -139,28 +142,29 @@ export function renderCard(svg, font) {
   const card = PNG.sync.read(rendered.asPng());
 
   // Extend the card's own background below its content to keep both card types aligned.
-  const height = Math.max(compactHeight, card.height);
-  const output = new PNG({ width, height });
-  const originX = Math.floor((width - card.width) / 2);
-  const backgroundRow = Math.max(0, card.height - 5);
+  const height = Math.max(compactHeight * scale, card.height);
+  const outputWidth = width * scale;
+  const output = new PNG({ width: outputWidth, height });
+  const originX = Math.floor((outputWidth - card.width) / 2);
+  const backgroundRow = Math.max(0, card.height - 5 * scale);
   const bottom = backgroundRow * card.width * 4;
   for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
+    for (let x = 0; x < outputWidth; x++) {
       const sourceX = x - originX;
-      const inside = sourceX >= 0 && sourceX < card.width && y < card.height - 2;
+      const inside = sourceX >= 0 && sourceX < card.width && y < card.height - 2 * scale;
       const backgroundX = Math.min(card.width - 2, Math.max(1, sourceX));
       const sample = inside ? (y * card.width + sourceX) * 4 : bottom + backgroundX * 4;
-      card.data.copy(output.data, (y * width + x) * 4, sample, sample + 4);
+      card.data.copy(output.data, (y * outputWidth + x) * 4, sample, sample + 4);
     }
   }
-  const radius = 14;
+  const radius = 14 * scale;
   for (let y = 0; y < radius; y++) {
     for (let x = 0; x < radius; x++) {
       const distance = Math.hypot(radius - x - 0.5, radius - y - 0.5);
       const coverage = Math.max(0, Math.min(1, radius + 0.5 - distance));
       for (const row of [y, height - y - 1]) {
-        for (const column of [x, width - x - 1]) {
-          const alpha = (row * width + column) * 4 + 3;
+        for (const column of [x, outputWidth - x - 1]) {
+          const alpha = (row * outputWidth + column) * 4 + 3;
           output.data[alpha] = Math.round(output.data[alpha] * coverage);
         }
       }
