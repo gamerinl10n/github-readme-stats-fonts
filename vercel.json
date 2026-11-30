@@ -1,3 +1,0 @@
-{
-  "installCommand": "npm ci && bash scripts/install-public-fonts.sh && bash scripts/install-profile-fonts.sh"
-}
