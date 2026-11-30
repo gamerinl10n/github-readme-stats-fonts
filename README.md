@@ -18,7 +18,7 @@ Open `http://localhost:3000`. Set `PORT` to choose another port. For README use,
 
 `GET /api/card?font=nunito&src=<URL-encoded card URL>`
 
-Public font IDs are `inter`, `nunito`, `mono`, `gmarket`, `maple`, `jua`, `dohyeon`, `blackhan`, and `silkscreen`. The API accepts the official GitHub Readme Stats Stats and Top Languages URLs. It retrieves and restyles the upstream SVG, rasterizes it with bundled fonts, and caches the PNG for 15 minutes. GitHub may additionally cache images on its side. Custom upstream hosts and font uploads are outside this version's scope.
+Public font IDs are `inter`, `nunito`, `mono`, `gmarket`, `maple`, `jua`, `dohyeon`, `blackhan`, and `silkscreen`. The API accepts the official GitHub Readme Stats Stats and Top Languages URLs. It retrieves and restyles the upstream SVG, rasterizes it with bundled fonts, and caches successful PNGs. Each warm instance retains source SVGs for five minutes and rendered PNGs for 15 minutes. Vercel caches successful responses for four hours, with up to one hour of stale delivery during revalidation. Browser caching is 15 minutes. New renders are limited to eight concurrent requests per instance. GitHub can cache embeds independently. Custom upstream hosts and font uploads are outside this version's scope.
 
 Card data and source artwork come from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats). Public font sources and notices are listed below.
 
