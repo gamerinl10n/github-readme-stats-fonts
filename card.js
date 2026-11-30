@@ -83,6 +83,7 @@ export function renderCard(svg, font) {
   const { family, files } = fonts.get(font);
   const fontFiles = files();
   const restyled = svg
+    .replace(/(\.stagger\s*\{[^}]*?opacity\s*:\s*)0\b/g, (_, prefix) => `${prefix}1`)
     .replace(/font-family\s*:[^;}]+/gi, `font-family: '${family}'`)
     .replace(/(\bfont\s*:\s*[^;}]*?\d+(?:\.\d+)?px(?:\/[^\s;]+)?\s+)[^;}]+/gi, `$1'${family}'`);
   const natural = new Resvg(restyled, {
@@ -102,7 +103,7 @@ export function renderCard(svg, font) {
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const sourceX = x - originX;
-      const inside = sourceX >= 0 && sourceX < card.width && y < card.height;
+      const inside = sourceX >= 0 && sourceX < card.width && y < card.height - 2;
       const backgroundX = Math.min(card.width - 2, Math.max(1, sourceX));
       const sample = inside ? (y * card.width + sourceX) * 4 : bottom + backgroundX * 4;
       card.data.copy(output.data, (y * width + x) * 4, sample, sample + 4);
