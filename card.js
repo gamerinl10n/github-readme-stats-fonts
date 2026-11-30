@@ -96,13 +96,37 @@ export function renderCard(svg, font) {
     .replace(/font-family\s*:[^;}]+/gi, `font-family: '${family}'`)
     .replace(/(\bfont\s*:\s*[^;}]*?\d+(?:\.\d+)?px(?:\/[^\s;]+)?\s+)[^;}]+/gi, `$1'${family}'`);
   if (font === 'cookierun') {
+    const labels = new Map([
+      ['Total Stars Earned:', 'Stars'],
+      ['Total Commits (last year):', 'Commits · past year'],
+      ['Total PRs:', 'Pull requests'],
+      ['Total Issues:', 'Issues'],
+      ['Contributed to (last year):', 'Repos contributed to · past year'],
+    ]);
+    const languageColors = new Map([
+      ['#3572a5', '#79a8c0'],
+      ['#f1e05a', '#d2b778'],
+      ['#563d7c', '#ae9bc7'],
+      ['#e34c26', '#ce9486'],
+      ['#89e051', '#8ebba3'],
+    ]);
     restyled = restyled
-      .replace(/(\bfont-size\s*:\s*)(\d+(?:\.\d+)?)(px\b)/gi,
-        (_, prefix, size, unit) => `${prefix}${Math.round(Number(size) * 1.10)}${unit}`)
-      .replace(/(\bfont\s*:\s*(?:\d{3}\s+)?)(\d+(?:\.\d+)?)px([^;}]+)/gi,
-        (_, prefix, size, suffix) => `${prefix}${size}px${suffix}; font-size: ${Math.round(Number(size) * 1.10)}px`)
-      .replace(/<text\b[^>]*\bdata-testid="(?:stars|commits|prs|issues|contribs)"[^>]*>/g,
-        tag => tag.replace(/\bx="([\d.]+)"/, (_, x) => `x="${Number(x) + 22}"`));
+      .replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, text => {
+        const label = text.match(/>([^<>]+)<\/text>$/)?.[1].trim();
+        const title = /data-testid="card-title"/.test(text);
+        const value = /data-testid="(?:stars|commits|prs|issues|contribs)"/.test(text);
+        const rule = title ? 'font-size:17px;font-weight:700' :
+          value ? 'font-size:14px;font-weight:700' : 'font-size:13px;font-weight:400';
+        const styled = text.replace(/^<text\b[^>]*>/, tag => {
+          const aligned = value ? tag.replace(/\bx="[\d.]+"/, 'x="265"') : tag;
+          if (/\bstyle="/.test(aligned)) {
+            return aligned.replace(/\bstyle="([^"]*)"/, (_, style) => `style="${style};${rule}"`);
+          }
+          return aligned.slice(0, -1) + ` style="${rule}">`;
+        });
+        return labels.has(label) ? styled.replace(label, labels.get(label)) : styled;
+      })
+      .replace(/#[0-9a-f]{6}\b/gi, color => languageColors.get(color.toLowerCase()) ?? color);
   }
   const natural = new Resvg(restyled, {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
