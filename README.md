@@ -8,6 +8,7 @@ Use Node.js 22 or newer.
 
 ```sh
 npm ci
+bash scripts/install-public-fonts.sh
 npm start
 ```
 
@@ -17,8 +18,14 @@ Open `http://localhost:3000`. Set `PORT` to choose another port. For README use,
 
 `GET /api/card?font=nunito&src=<URL-encoded card URL>`
 
-Fonts are `inter`, `nunito`, and `mono` (JetBrains Mono). The API accepts the official GitHub Readme Stats Stats and Top Languages URLs. It retrieves and restyles the upstream SVG, rasterizes it with bundled fonts, and caches the PNG for 15 minutes. GitHub may additionally cache images on its side. Custom upstream hosts and font uploads are outside this version's scope.
+Public font IDs are `inter`, `nunito`, `mono`, `gmarket`, `maple`, `jua`, `dohyeon`, `blackhan`, and `silkscreen`. The API accepts the official GitHub Readme Stats Stats and Top Languages URLs. It retrieves and restyles the upstream SVG, rasterizes it with bundled fonts, and caches the PNG for 15 minutes. GitHub may additionally cache images on its side. Custom upstream hosts and font uploads are outside this version's scope.
 
-Card data and source artwork come from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats). Font files are supplied by their respective font packages and are licensed under the SIL Open Font License.
+Card data and source artwork come from [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats). Public font sources and notices are listed below.
 
 The gamerinl10n profile cards use the [CookieRun Typeface, designed by Devsisters](https://www.cookierunfont.com/static/download/License_ko_en.pdf). The production build downloads the original font files from Devsisters.
+
+## Public fonts
+
+- [Gmarket Sans](https://corp.gmarket.com/fonts/) is provided by Gmarket under the SIL Open Font License.
+- MapleStory Typeface © Nexon Korea Corporation. Nexon permits free use and distribution in original form, including bundling with this notice. The typeface may not be modified or sold separately. See the [full Nexon notice](https://maplestory.nexon.com/Media/Font).
+- Jua, Do Hyeon, Black Han Sans, and Silkscreen are distributed under the SIL Open Font License. See the [Jua](https://github.com/google/fonts/blob/main/ofl/jua/OFL.txt), [Do Hyeon](https://github.com/google/fonts/blob/main/ofl/dohyeon/OFL.txt), [Black Han Sans](https://github.com/google/fonts/blob/main/ofl/blackhansans/OFL.txt), and [Silkscreen](https://github.com/google/fonts/blob/main/ofl/silkscreen/OFL.txt) license files. Inter, Nunito, and JetBrains Mono ship with their licenses in their font packages.

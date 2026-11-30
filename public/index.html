@@ -40,23 +40,22 @@
 
         <fieldset>
           <legend>Font</legend>
-          <div class="font-list">
-            <label class="font-option">
-              <input type="radio" name="font" value="inter" checked>
-              <span class="font-sample sample-inter" aria-hidden="true">Aa</span>
-              <span>Inter</span>
-            </label>
-            <label class="font-option">
-              <input type="radio" name="font" value="nunito">
-              <span class="font-sample sample-nunito" aria-hidden="true">Aa</span>
-              <span>Nunito</span>
-            </label>
-            <label class="font-option">
-              <input type="radio" name="font" value="mono">
-              <span class="font-sample sample-mono" aria-hidden="true">Aa</span>
-              <span>Mono</span>
-            </label>
-          </div>
+          <label for="card-font" class="help">Preview the selected font on both cards.</label>
+          <select name="font" id="card-font">
+            <optgroup label="Korean and game-inspired">
+              <option value="gmarket">Gmarket Sans</option>
+              <option value="maple">MapleStory · Nexon</option>
+              <option value="jua">Jua</option>
+              <option value="dohyeon">Do Hyeon</option>
+              <option value="blackhan">Black Han Sans</option>
+              <option value="silkscreen">Silkscreen</option>
+            </optgroup>
+            <optgroup label="Everyday">
+              <option value="inter" selected>Inter</option>
+              <option value="nunito">Nunito</option>
+              <option value="mono">JetBrains Mono</option>
+            </optgroup>
+          </select>
         </fieldset>
 
         <fieldset style="margin-top: 14px">
