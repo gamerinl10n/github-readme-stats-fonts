@@ -1,5 +1,7 @@
 # github-readme-stats-fonts
 
+[한국어](README.ko.md) · [Open the editor](https://github-readme-stats-fonts.vercel.app/)
+
 Readme Card Fonts customizes fonts on existing GitHub Readme Stats cards. Paste a card URL or Markdown into the editor, pick a font, and copy the new Markdown. The endpoint preserves the source card's theme and produces 420-pixel-wide PNGs with a compact minimum height.
 
 ## Run locally
