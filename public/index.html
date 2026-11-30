@@ -15,15 +15,16 @@
         <span class="brand-mark" aria-hidden="true">Aa</span>
         Readme Card Fonts
       </a>
+      <nav class="masthead-actions">
       <a class="upstream" href="https://github.com/gamerinl10n/github-readme-stats-fonts" data-i18n="Source on GitHub ↗">Source on GitHub ↗</a>
       <button type="button" id="language-toggle" class="secondary" lang="ko">한국어</button>
+      </nav>
     </div>
   </header>
 
   <main class="shell">
     <section class="intro" aria-labelledby="title">
-      <h1 id="title" data-i18n="Make your GitHub cards.">Make your GitHub cards.</h1>
-      <p data-i18n="Enter your GitHub username, choose a font, and copy the code into your profile README.">Enter your GitHub username, choose a font, and copy the code into your profile README.</p>
+      <h1 id="title" data-i18n="GitHub cards">GitHub cards</h1>
     </section>
 
     <div class="workspace">
@@ -34,15 +35,13 @@
         <details id="import-settings">
           <summary data-i18n="Import existing cards">Import existing cards</summary>
         <label for="source" data-i18n="Card URL or Markdown">Card URL or Markdown</label>
-        <textarea id="source" rows="5" spellcheck="false" aria-describedby="source-hint"></textarea>
-        <p class="help" id="source-hint" data-i18n="Paste up to two Stats or Top Languages image URLs. They can be on separate lines or inside Markdown.">Paste up to two Stats or Top Languages image URLs. They can be on separate lines or inside Markdown.</p>
+        <textarea id="source" rows="5" spellcheck="false"></textarea>
 
         </details>
 
         <fieldset>
           <legend data-i18n="Font">Font</legend>
-          <label for="card-font" class="help" data-i18n="Preview the selected font on both cards.">Preview the selected font on both cards.</label>
-          <select name="font" id="card-font">
+          <select name="font" id="card-font" aria-label="Font" data-i18n-attr="Font">
             <optgroup label="Korean and game-inspired" data-i18n-attr="Korean and game-inspired">
               <option value="gmarket" data-i18n="Gmarket Sans">Gmarket Sans</option>
               <option value="maple" data-i18n="MapleStory · Nexon">MapleStory · Nexon</option>
@@ -59,7 +58,7 @@
           </select>
         </fieldset>
 
-        <fieldset style="margin-top: 14px">
+        <fieldset>
           <legend data-i18n="Card theme">Card theme</legend>
           <div class="font-list">
             <label class="font-option"><input type="radio" name="theme" value="classic" checked><span data-i18n="Classic">Classic</span></label>
@@ -68,9 +67,9 @@
           </div>
         </fieldset>
 
-        <fieldset style="margin-top: 14px">
+        <fieldset>
           <legend data-i18n="Card palette">Card palette</legend>
-          <select id="card-palette" name="palette" style="width:100%;margin-top:6px;padding:8px">
+          <select id="card-palette" name="palette" aria-label="Card palette" data-i18n-attr="Card palette">
             <option value="" data-i18n="Default or imported colors">Default or imported colors</option>
             <option value="mint" data-i18n="Mint">Mint</option>
             <option value="forest" data-i18n="Forest Night">Forest Night</option>
