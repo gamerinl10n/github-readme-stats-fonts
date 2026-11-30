@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import { PNG } from 'pngjs';
 import { blocksSvg } from './blocks.js';
+import { palettes } from './palettes.js';
 
 const require = createRequire(import.meta.url);
 const fonts = new Map([
@@ -57,7 +58,9 @@ export function parseCardRequest(requestUrl) {
   const params = new URL(requestUrl, 'http://localhost').searchParams;
   const source = params.get('src');
   const theme = params.get('theme') ?? 'classic';
-  if (!['classic', 'blocks'].includes(theme)) throw new Error('Choose Classic or Blocks.');
+  if (!['classic', 'blocks', 'voxel'].includes(theme)) throw new Error('Choose a supported theme.');
+  const palette = params.get('palette');
+  if (palette && !palettes.has(palette)) throw new Error('Choose a supported card palette.');
   const font = params.get('font') ?? 'inter';
   if (!fonts.has(font)) throw new Error('Choose a supported font.');
   if (!source || source.length > 2400) throw new Error('Paste a GitHub Readme Stats card URL.');
@@ -81,12 +84,19 @@ export function parseCardRequest(requestUrl) {
   url.searchParams.set('hide_border', 'true');
   url.searchParams.set('border_radius', '0');
   const kind = path === '/api' ? 'stats' : 'languages';
-  if (theme === 'blocks' && kind === 'languages') {
+  if (theme !== 'classic' && kind === 'languages') {
     url.searchParams.set('layout', 'compact');
     url.searchParams.set('langs_count', String(Math.min(6, Math.max(1, Number(url.searchParams.get('langs_count')) || 6))));
   }
-  if (theme === 'blocks' && kind === 'stats') url.searchParams.delete('hide');
-  return { url, font, theme, kind };
+  if (theme !== 'classic' && kind === 'stats') url.searchParams.delete('hide');
+  if (theme === 'classic' && palette) {
+    const [background, foreground, border] = palettes.get(palette);
+    for (const [key, color] of Object.entries({
+      bg_color: background, title_color: foreground, text_color: foreground,
+      icon_color: foreground, border_color: border,
+    })) url.searchParams.set(key, color.slice(1));
+  }
+  return { url, font, theme, kind, palette };
 }
 
 export async function fetchCardSvg(url) {
@@ -110,7 +120,7 @@ export async function fetchCardSvg(url) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-export function renderCard(svg, font, theme = 'classic', kind) {
+export function renderCard(svg, font, theme = 'classic', kind, palette) {
   // Rasterize the official card locally. It has no reason to load external resources.
   if (!/^\s*<svg\b/i.test(svg) || /<!DOCTYPE|<!ENTITY|<(?:[\w.-]+:)?(?:image|use|script|foreignObject)\b|\bhref\s*=\s*['"](?!#)|@import|url\(\s*['"]?(?!#)/i.test(svg)) {
     throw new Error('The upstream SVG uses an unsupported resource.');
@@ -120,8 +130,8 @@ export function renderCard(svg, font, theme = 'classic', kind) {
   }
   const { family, files } = fonts.get(font);
   const fontFiles = files();
-  if (theme === 'blocks') {
-    return new Resvg(blocksSvg(svg, kind, family), {
+  if (theme !== 'classic') {
+    return new Resvg(blocksSvg(svg, kind, family, palettes.get(palette ?? 'mint'), theme === 'voxel'), {
       fitTo: { mode: 'zoom', value: 2 },
       font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
     }).render().asPng();
