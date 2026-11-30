@@ -1,0 +1,102 @@
+import { createRequire } from 'node:module';
+import { Resvg } from '@resvg/resvg-js';
+import { PNG } from 'pngjs';
+
+const require = createRequire(import.meta.url);
+const fonts = new Map([
+  ['inter', ['inter', 'Inter', 'Inter']],
+  ['nunito', ['nunito', 'Nunito', 'Nunito']],
+  ['mono', ['jetbrains-mono', 'JetBrainsMono', 'JetBrains Mono']],
+]);
+
+const upstreamHost = 'https://github-readme-stats.vercel.app';
+const paths = new Map([['/api', '/api'], ['/api/top-langs', '/api/top-langs/']]);
+const maxSourceBytes = 128 * 1024;
+const width = 420;
+const height = 240;
+
+export function parseCardRequest(requestUrl) {
+  const params = new URL(requestUrl, 'http://localhost').searchParams;
+  const source = params.get('src');
+  const font = params.get('font') ?? 'inter';
+  if (!fonts.has(font)) throw new Error('Choose Inter, Nunito, or JetBrains Mono.');
+  if (!source || source.length > 2400) throw new Error('Paste a GitHub Readme Stats card URL.');
+
+  const url = URL.parse(source);
+  const path = url && paths.get(url.pathname.replace(/\/$/, ''));
+  if (!path || url.origin !== upstreamHost || url.username || url.password || url.hash) {
+    throw new Error('Use an official GitHub Readme Stats Stats or Top Languages URL.');
+  }
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,38})$/i.test(url.searchParams.get('username') ?? '')) {
+    throw new Error('The card URL needs a GitHub username.');
+  }
+
+  url.pathname = path;
+  url.searchParams.set('disable_animations', 'true');
+  url.searchParams.set('card_width', String(width));
+  url.searchParams.set('hide_border', 'true');
+  url.searchParams.set('border_radius', '0');
+  return { url, font };
+}
+
+export async function fetchCardSvg(url) {
+  const response = await fetch(url, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(8000),
+    headers: { Accept: 'image/svg+xml' },
+  });
+  if (!response.ok || !response.headers.get('content-type')?.startsWith('image/svg+xml')) {
+    await response.body?.cancel();
+    throw new Error('GitHub Readme Stats did not return a card.');
+  }
+
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of response.body) {
+    length += chunk.length;
+    if (length > maxSourceBytes) throw new Error('The source card is too large.');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+export function renderCard(svg, font) {
+  // Rasterize the official card locally. It has no reason to load external resources.
+  if (!/^\s*<svg\b/i.test(svg) || /<!DOCTYPE|<!ENTITY|<(?:[\w.-]+:)?(?:image|use|script|foreignObject)\b|\bhref\s*=\s*['"](?!#)|@import|url\(\s*['"]?(?!#)/i.test(svg)) {
+    throw new Error('The upstream SVG uses an unsupported resource.');
+  }
+  if (/Something went wrong|Could not resolve to a User|maximum retry/i.test(svg)) {
+    throw new Error('GitHub Readme Stats could not load this account.');
+  }
+  const [packageName, fileName, family] = fonts.get(font);
+  const fontFiles = ['400Regular', '600SemiBold', '700Bold'].map(weight =>
+    require.resolve(`@expo-google-fonts/${packageName}/${weight}/${fileName}_${weight}.ttf`),
+  );
+  const restyled = svg
+    .replace(/font-family\s*:[^;}]+/gi, `font-family: '${family}'`)
+    .replace(/(\bfont\s*:\s*[^;}]*?\d+(?:\.\d+)?px(?:\/[^\s;]+)?\s+)[^;}]+/gi, `$1'${family}'`);
+  const natural = new Resvg(restyled, {
+    font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
+  });
+  const ratio = Math.min(1, width / natural.width, height / natural.height);
+  const rendered = ratio === 1 ? natural.render() : new Resvg(restyled, {
+    fitTo: { mode: 'zoom', value: ratio },
+    font: { fontFiles, loadSystemFonts: false, defaultFontFamily: family },
+  }).render();
+  const card = PNG.sync.read(rendered.asPng());
+
+  // Extend the card's own background below its content to keep both card types aligned.
+  const output = new PNG({ width, height });
+  const originX = Math.floor((width - card.width) / 2);
+  const bottom = (card.height - 2) * card.width * 4;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const sourceX = x - originX;
+      const inside = sourceX >= 0 && sourceX < card.width && y < card.height;
+      const backgroundX = Math.min(card.width - 2, Math.max(1, sourceX));
+      const sample = inside ? (y * card.width + sourceX) * 4 : bottom + backgroundX * 4;
+      card.data.copy(output.data, (y * width + x) * 4, sample, sample + 4);
+    }
+  }
+  return PNG.sync.write(output);
+}

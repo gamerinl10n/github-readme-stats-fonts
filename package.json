@@ -1,0 +1,15 @@
+{
+  "name": "github-readme-stats-fonts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.0",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.0",
+    "@expo-google-fonts/nunito": "^0.4.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "pngjs": "^7.0.0"
+  }
+}
