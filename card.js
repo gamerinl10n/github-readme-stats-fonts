@@ -5,6 +5,26 @@ import { blocksSvg } from './blocks.js';
 
 const require = createRequire(import.meta.url);
 const fonts = new Map([
+  ['gmarket', { family: 'Gmarket Sans TTF', files: () => [
+    require.resolve('./card-fonts/GmarketSans-Medium.ttf'),
+    require.resolve('./card-fonts/GmarketSans-Bold.ttf'),
+  ] }],
+  ['maple', { family: 'Maplestory', files: () => [
+    require.resolve('./card-fonts/Maplestory-Light.ttf'),
+    require.resolve('./card-fonts/Maplestory-Bold.ttf'),
+  ] }],
+  ['jua', { family: 'Jua', files: () => [
+    require.resolve('./card-fonts/Jua.ttf'),
+  ] }],
+  ['dohyeon', { family: 'Do Hyeon', files: () => [
+    require.resolve('./card-fonts/DoHyeon.ttf'),
+  ] }],
+  ['blackhan', { family: 'Black Han Sans', files: () => [
+    require.resolve('./card-fonts/BlackHanSans.ttf'),
+  ] }],
+  ['silkscreen', { family: 'Silkscreen', files: () => [
+    require.resolve('./card-fonts/Silkscreen.ttf'),
+  ] }],
   ['cookierun', { family: 'CookieRun', files: () => [
     require.resolve('./card-fonts/CookieRun-Regular.ttf'),
     require.resolve('./card-fonts/CookieRun-Bold.ttf'),
@@ -39,7 +59,7 @@ export function parseCardRequest(requestUrl) {
   const theme = params.get('theme') ?? 'classic';
   if (!['classic', 'blocks'].includes(theme)) throw new Error('Choose Classic or Blocks.');
   const font = params.get('font') ?? 'inter';
-  if (!fonts.has(font)) throw new Error('Choose Inter, Nunito, or JetBrains Mono.');
+  if (!fonts.has(font)) throw new Error('Choose a supported font.');
   if (!source || source.length > 2400) throw new Error('Paste a GitHub Readme Stats card URL.');
 
   const url = URL.parse(source);
