@@ -1,14 +1,16 @@
 # GitHub Readme Stats Fonts
 
-[한국어](README.ko.md)
+**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-### Compare fonts
+**[Add the cards to your profile](#how-to-use)** · [Preview the workflow](examples/readme-cards.yml)
+
+## Compare fonts
 
 | MapleStory | Silkscreen |
 | --- | --- |
 | ![MapleStory typeface on mint Blocks stats](examples/blocks-maple-mint.png) | ![Silkscreen typeface on mint Blocks stats](examples/blocks-silkscreen-mint.png) |
 
-### Compare themes and palettes
+## Compare themes and palettes
 
 | Classic · Cream | Voxel Meadow · Forest Night |
 | --- | --- |

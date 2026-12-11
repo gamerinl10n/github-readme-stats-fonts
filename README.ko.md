@@ -1,14 +1,16 @@
 # GitHub Readme Stats Fonts
 
-[English](README.md)
+[English](README.md) · **한국어** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-### 글꼴 비교
+**[내 프로필에 카드 넣기](#사용-방법)** · [워크플로 템플릿](examples/readme-cards.yml)
+
+## 글꼴 비교
 
 | 메이플스토리 | Silkscreen |
 | --- | --- |
 | ![메이플스토리 글꼴로 만든 민트 블록 통계](examples/blocks-maple-mint.png) | ![Silkscreen 글꼴로 만든 민트 블록 통계](examples/blocks-silkscreen-mint.png) |
 
-### 테마와 색상 비교
+## 테마와 색상 비교
 
 | 클래식 · 크림 | 복셀 초원 · 밤의 숲 |
 | --- | --- |
